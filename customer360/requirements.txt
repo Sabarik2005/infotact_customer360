@@ -1,0 +1,8 @@
+flask
+pandas
+matplotlib
+sqlalchemy
+sqlite3
+numpy
+mlxtend
+seaborn

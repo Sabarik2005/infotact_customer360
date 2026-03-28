@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumer360 Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Consumer360 Retail Analytics Dashboard</h1>
+        <p>Customer Segmentation & Lifetime Value Engine</p>
+    </header>
+
+    <section class="cards">
+        <div class="card">
+            <h3>Total Sales</h3>
+            <p>₹ {{ sales }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Whale Customers</h3>
+            <p>{{ whales }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Churn Risks</h3>
+            <p>{{ churn }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Top Basket Rule</h3>
+            <p>{{ basket_rule }}</p>
+        </div>
+    </section>
+
+    <section class="filters">
+        <label>Select Analysis:</label>
+        <select id="analysisSelect">
+            <option value="sales">Sales Trend</option>
+            <option value="region">Region Revenue</option>
+            <option value="segment">Customer Segments</option>
+            <option value="products">Top Products</option>
+        </select>
+    </section>
+
+    <section class="charts">
+        <div class="chart-box">
+            <canvas id="mainChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <canvas id="pieChart"></canvas>
+        </div>
+    </section>
+
+    <section class="analysis-table">
+        <h2>Business Insights</h2>
+        <table>
+            <tr>
+                <th>Metric</th>
+                <th>Value</th>
+            </tr>
+            <tr>
+                <td>Highest Segment</td>
+                <td>Whales</td>
+            </tr>
+            <tr>
+                <td>Retention Type</td>
+                <td>Monthly Cohort</td>
+            </tr>
+            <tr>
+                <td>Best Cross Sell</td>
+                <td>{{ basket_rule }}</td>
+            </tr>
+        </table>
+    </section>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
